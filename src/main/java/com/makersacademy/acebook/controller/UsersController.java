@@ -21,7 +21,7 @@ public class UsersController {
                 .getPrincipal();
 
         String auth0Id = principal.getSubject();
-        String name = principal.getName();
+        String name = principal.getAttributes().get("name").toString();
         String email = principal.getEmail();
         String familyName = principal.getFamilyName();
         String givenName = principal.getGivenName();
