@@ -1,0 +1,5 @@
+ALTER TABLE users
+ADD COLUMN name TEXT,
+ADD COLUMN given_name TEXT,
+ADD COLUMN family_name TEXT,
+ADD COLUMN email TEXT;
