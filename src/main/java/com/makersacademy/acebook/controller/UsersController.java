@@ -13,18 +13,22 @@ public class UsersController {
     @Autowired
     UserRepository userRepository;
 
-    @GetMapping("/users/after-login")
+    @GetMapping("/loggedin")
     public RedirectView afterLogin() {
         DefaultOidcUser principal = (DefaultOidcUser) SecurityContextHolder
                 .getContext()
                 .getAuthentication()
                 .getPrincipal();
 
-        String username = (String) principal.getAttributes().get("email");
-        userRepository
-                .findUserByUsername(username)
-                .orElseGet(() -> userRepository.save(new User(username)));
+        // Extract Auth0 ID from OIDC token (this is the "sub" claim)
+        String auth0Id = principal.getClaim("sub");
 
-        return new RedirectView("/posts");
+
+        // Look up or create the user
+        userRepository
+                .findByAuth0Id(auth0Id)
+                .orElseGet(() -> userRepository.save(new User(auth0Id)));
+
+        return new RedirectView("/welcome");
     }
 }

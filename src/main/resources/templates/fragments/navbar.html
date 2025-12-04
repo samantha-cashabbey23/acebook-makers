@@ -1,0 +1,35 @@
+<!-- fragment start -->
+<div th:fragment="navbar">
+    <nav class="topnav">
+        <div class="nav-left">
+            <div class="logo-placeholder">A</div>
+            <span class="app-name">cebook</span>
+        </div>
+
+        <div class="nav-center">
+
+            <!-- REAL search bar for logged-in users -->
+            <div sec:authorize="isAuthenticated()">
+                <input type="text" placeholder="Search by full name" class="search-input">
+                <button class="search-btn">Search</button>
+            </div>
+
+            <!-- BLURRED search bar for logged-out users -->
+            <div sec:authorize="isAnonymous()" class="blurred-wrapper" onclick="mustLogin()">
+                <div class="blur-overlay"></div>
+
+                <input type="text" placeholder="Sign in to search"
+                       class="search-input" disabled>
+
+                <button class="search-btn" disabled>Search</button>
+            </div>
+
+        </div>
+
+        <div class="nav-right">
+            <div class="auth-buttons">
+            <a href="/oauth2/authorization/auth0" class="btn-auth btn-login">Sign In/Sign Up</a>
+            </div>
+        </div>
+    </nav>
+</div>

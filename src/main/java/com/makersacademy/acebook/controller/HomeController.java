@@ -1,13 +1,23 @@
 package com.makersacademy.acebook.controller;
-
+import com.makersacademy.acebook.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.servlet.view.RedirectView;
+import org.springframework.web.bind.annotation.GetMapping;
+
 
 @Controller
 public class HomeController {
-	@RequestMapping(value = "/")
-	public RedirectView index() {
-		return new RedirectView("/posts");
-	}
+    @Autowired
+    UserRepository userRepository;
+
+    @GetMapping("/")
+    public String home() {
+        return "home";   // Loads home.html
+    }
+
 }
+
+
+
+
+
