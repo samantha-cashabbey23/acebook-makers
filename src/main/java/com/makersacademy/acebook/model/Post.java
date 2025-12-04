@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 
 import lombok.Data;
 
-import java.time.LocalDateTime;
+import java.time.ZonedDateTime;
 
 @Data
 @Entity
@@ -14,19 +14,35 @@ public class Post {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String content;
-    private LocalDateTime createdAt = LocalDateTime.now();
-    private Integer visibility;
 
+    @Column(nullable = false)
+    private String title;
+
+    @Column(columnDefinition = "TEXT")
+    private String content;
 
     @ManyToOne
     @JoinColumn(name = "user_id")
-    private User user;
+    private User author;
 
-    public Post() {}
+    @Column(name = "created_at")
+    private ZonedDateTime createdAt;
 
-    public Post(String content) {
-        this.content = content;
+    @Column(name = "updated_at")
+    private ZonedDateTime updatedAt;
+
+    @Column(name = "image_url")
+    private String imageUrl;
+
+    public Post() {
     }
 
+    public Post(String title, String content, String imageUrl) {
+        this.title = (title == null || title.isBlank()) ? "Untitled" : title;
+        this.content = content;
+        this.imageUrl = imageUrl;
+        this.createdAt = ZonedDateTime.now();
+        this.updatedAt = ZonedDateTime.now();
+    }
 }
+

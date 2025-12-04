@@ -1,2 +1,2 @@
 ALTER TABLE posts
-    ADD visibility INTEGER NOT NULL
+    ADD visibility TEXT NOT NULL DEFAULT 'public';
