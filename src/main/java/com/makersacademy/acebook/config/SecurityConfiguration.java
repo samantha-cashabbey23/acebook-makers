@@ -33,7 +33,9 @@ public class SecurityConfiguration {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/", "/images/**").permitAll()
+                        // .requestMatchers("/", "/images/**").permitAll()
+                        // .requestMatchers("/chats/**", "/*.js", "/*.css").permitAll() // debug
+                        .requestMatchers("**").permitAll() // debug
                         .anyRequest().authenticated()
                 )
                 .oauth2Login(oauth2 -> oauth2
