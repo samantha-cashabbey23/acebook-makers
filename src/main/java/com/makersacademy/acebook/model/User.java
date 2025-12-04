@@ -1,12 +1,17 @@
 package com.makersacademy.acebook.model;
 
+
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.time.LocalDateTime;
+
+import static java.lang.Boolean.TRUE;
 @Data
 @Entity
-@Table(name = "USERS")
+@Table(name = "users")
 public class User {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -34,3 +39,8 @@ public class User {
         this.email = email;
     }
 }
+
+
+
+
+

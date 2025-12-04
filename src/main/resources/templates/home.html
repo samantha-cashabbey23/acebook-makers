@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+
+</head>
+<body>
+<header>
+</header>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+
+<h1>Welcome to the Home Page</h1>
+
+<script>
+    function mustLogin() {
+        alert("Please sign in or sign up to use search.");
+    }
+</script>
+
+</body>
+</html>
