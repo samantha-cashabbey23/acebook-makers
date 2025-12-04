@@ -20,24 +20,23 @@ public class UsersController {
                 .getAuthentication()
                 .getPrincipal();
 
-        // Extract Auth0 ID from OIDC token (this is the "sub" claim)
-        String auth0Id = principal.getClaim("sub");
+        // Auth0 user identifier
+        String auth0Id = principal.getSubject(); // use ONE version
 
-
-        // Look up or create the user
-        userRepository
-                .findByAuth0Id(auth0Id)
-                .orElseGet(() -> userRepository.save(new User(auth0Id)));
-        String auth0Id = principal.getSubject();
+        // Extract user details
         String name = principal.getAttributes().get("name").toString();
         String email = principal.getEmail();
         String familyName = principal.getFamilyName();
         String givenName = principal.getGivenName();
 
+        // Look up user or create it
         userRepository
-                .findUserByAuth0Id(auth0Id)
-                .orElseGet(() -> userRepository.save(new User(auth0Id, name, givenName, familyName, email)));
+                .findByAuth0Id(auth0Id)
+                .orElseGet(() -> userRepository.save(
+                        new User(name, email, auth0Id, familyName, givenName)
+                ));
 
         return new RedirectView("/welcome");
     }
+
 }

@@ -6,5 +6,5 @@ import org.springframework.data.repository.CrudRepository;
 import java.util.Optional;
 
 public interface UserRepository extends CrudRepository<User, Long> {
-    public Optional<User> findUserByAuth0Id(String auth0Id);
+    public Optional<User> findByAuth0Id(String auth0Id);
 }
