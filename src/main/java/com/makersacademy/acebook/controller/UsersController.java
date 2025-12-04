@@ -28,6 +28,15 @@ public class UsersController {
         userRepository
                 .findByAuth0Id(auth0Id)
                 .orElseGet(() -> userRepository.save(new User(auth0Id)));
+        String auth0Id = principal.getSubject();
+        String name = principal.getAttributes().get("name").toString();
+        String email = principal.getEmail();
+        String familyName = principal.getFamilyName();
+        String givenName = principal.getGivenName();
+
+        userRepository
+                .findUserByAuth0Id(auth0Id)
+                .orElseGet(() -> userRepository.save(new User(auth0Id, name, givenName, familyName, email)));
 
         return new RedirectView("/welcome");
     }

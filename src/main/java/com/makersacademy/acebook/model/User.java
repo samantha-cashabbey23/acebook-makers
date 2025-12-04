@@ -16,24 +16,27 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String username;
-    private boolean enabled;
-
-    private String firstName;
-    private String lastName;
-    private LocalDateTime createdAt;
-    private String avatarUrl;
-
-    @Column(name = "auth0_id")
+    @Column(name = "auth0_id", unique = true, nullable = false)
     private String auth0Id;
 
+    @Column(nullable = false)
+    private String name;
+    private String email;
+    @Column(name = "given_name", nullable = false)
+    private String givenName;
+
+    @Column(name = "family_name")
+    private String familyName;
+
     public User() {
-        this.enabled = true;
     }
 
-    public User(String auth0Id) {
+    public User(String auth0Id, String name, String givenName, String familyName, String email) {
         this.auth0Id = auth0Id;
-        this.enabled = true;
+        this.name = name;
+        this.givenName= givenName;
+        this.familyName = familyName;
+        this.email = email;
     }
 }
 
