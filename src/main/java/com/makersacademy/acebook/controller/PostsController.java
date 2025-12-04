@@ -34,13 +34,16 @@ public class PostsController {
     @PostMapping("/posts")
     public RedirectView create(@ModelAttribute Post post,
                                @AuthenticationPrincipal OAuth2User principal) {
-
-
+        String auth0Id = principal.getAttribute("sub");
+        String name = principal.getAttribute("name");
         String email = principal.getAttribute("email");
+        String givenName = principal.getAttribute("given_name");
+        String familyName = principal.getAttribute("family_name");
 
         // Find or create the user
-        User user = userRepository.findUserByUsername(email)
-                .orElseGet(() -> userRepository.save(new User(email)));
+        User user = userRepository.findUserByAuth0Id(auth0Id)
+                .orElseGet(() -> userRepository.save(
+                        new User(auth0Id, name, givenName, familyName, email)));
 
         // Attach user to post
         post.setAuthor(user);

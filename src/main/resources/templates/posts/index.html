@@ -45,7 +45,7 @@
                             <img class="h-10 w-10 rounded-full mr-3" src="/default-avatar.jpg" alt="User avatar"/>
                             <div>
                                 <p th:if="${post.author}" class="font-semibold">
-                                    <span th:text="${post.author.username}"></span>
+                                    <span th:text="${post.author.name}"></span>
                                 </p>
                                 <p class="text-sm text-gray-500"
                                    th:text="${#temporals.format(post.createdAt, 'dd MMM yyyy HH:mm')}"></p>

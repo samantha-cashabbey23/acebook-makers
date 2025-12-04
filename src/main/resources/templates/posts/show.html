@@ -2,7 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Post</title>
+    <title th:text="${post.title}">Post</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
@@ -20,7 +20,7 @@
             <div class="flex items-center mb-4">
                 <img class="h-10 w-10 rounded-full" src="https://via.placeholder.com/40" alt="Profile picture">
                 <div class="ml-3">
-                    <p class="font-semibold" th:text="${post.author.username}">Author</p>
+                    <p class="font-semibold" th:text="${post.author.name}">Author</p>
                     <p class="text-gray-500 text-sm"
                        th:text="${#temporals.format(post.createdAt, 'dd MMMM yyyy HH:mm')}">Date</p>
                 </div>

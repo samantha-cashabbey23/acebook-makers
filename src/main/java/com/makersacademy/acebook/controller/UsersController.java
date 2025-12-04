@@ -20,10 +20,15 @@ public class UsersController {
                 .getAuthentication()
                 .getPrincipal();
 
-        String username = (String) principal.getAttributes().get("email");
+        String auth0Id = principal.getSubject();
+        String name = principal.getAttributes().get("name").toString();
+        String email = principal.getEmail();
+        String familyName = principal.getFamilyName();
+        String givenName = principal.getGivenName();
+
         userRepository
-                .findUserByUsername(username)
-                .orElseGet(() -> userRepository.save(new User(username)));
+                .findUserByAuth0Id(auth0Id)
+                .orElseGet(() -> userRepository.save(new User(auth0Id, name, givenName, familyName, email)));
 
         return new RedirectView("/posts");
     }

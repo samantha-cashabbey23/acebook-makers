@@ -38,9 +38,12 @@ public class DatabaseSeeder implements CommandLineRunner {
 
         // Create 5 fake users
         for (int i = 0; i < 5; i++) {
-            User user = new User();
-            user.setUsername(faker.name().username());
-            user.setEnabled(true);
+            String givenName = faker.name().firstName();
+            String familyName = faker.name().lastName();
+            String name = givenName + " " + familyName;
+            String email = faker.internet().emailAddress();
+            String auth0Id = "auth0|" + faker.internet().uuid();
+            User user = new User(auth0Id, name, givenName, familyName, email);
             users.add(userRepository.save(user));
         }
 
@@ -62,4 +65,5 @@ public class DatabaseSeeder implements CommandLineRunner {
         System.out.println("Database seeding complete!");
     }
 }
+
 
