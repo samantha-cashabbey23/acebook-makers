@@ -1,0 +1,9 @@
+ALTER TABLE posts DROP CONSTRAINT posts_user_id_fkey;
+
+ALTER TABLE users ALTER COLUMN id TYPE BIGINT;
+
+ALTER TABLE posts ALTER COLUMN user_id TYPE BIGINT;
+
+ALTER TABLE posts
+    ADD CONSTRAINT posts_user_id_fkey
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE;
