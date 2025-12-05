@@ -23,14 +23,14 @@ public class FeedController {
         this.userRepository = userRepository;
     }
 
-    @Autowired
+    // @Autowired
 //    PostRepository repository;
 //    UserRepository userRepository;
 
     @GetMapping("/feed")
     public String index(Model model, Authentication authentication) {
         String email = authentication.getName();
-        User currentUser = userRepository.findUserByEmail(email);
+        //User currentUser = userRepository.findUserByEmail(email);
         List<Integer> visible = List.of(1,2);
         List<Post> posts = postRepository.findByVisibilityInOrderByCreatedAtDesc(visible);
         model.addAttribute("posts", posts);

@@ -31,7 +31,7 @@ public class UsersController {
 
         // Look up user or create it
         userRepository
-                .findByAuth0Id(auth0Id)
+                .findUserByAuth0Id(auth0Id)
                 .orElseGet(() -> userRepository.save(
                         new User(name, email, auth0Id, familyName, givenName)
                 ));
