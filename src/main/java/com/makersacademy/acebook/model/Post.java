@@ -2,9 +2,9 @@ package com.makersacademy.acebook.model;
 
 import jakarta.persistence.*;
 
-import lombok.Data;
+import java.time.LocalDateTime;
 
-import java.time.ZonedDateTime;
+import lombok.Data;
 
 @Data
 @Entity
@@ -25,24 +25,34 @@ public class Post {
     @JoinColumn(name = "user_id")
     private User author;
 
-    @Column(name = "created_at")
-    private ZonedDateTime createdAt;
-
-    @Column(name = "updated_at")
-    private ZonedDateTime updatedAt;
-
     @Column(name = "image_url")
     private String imageUrl;
 
+    @Column(nullable = false)
+    private Integer visibility;
+
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
+
     public Post() {
+        this.visibility = 0; // Default to Private
     }
 
     public Post(String title, String content, String imageUrl) {
         this.title = (title == null || title.isBlank()) ? "Untitled" : title;
         this.content = content;
         this.imageUrl = imageUrl;
-        this.createdAt = ZonedDateTime.now();
-        this.updatedAt = ZonedDateTime.now();
+        this.visibility = 0; // Default to Private
     }
+
+    public Post(String title, String content, String imageUrl, Integer visibility) {
+        this.title = (title == null || title.isBlank()) ? "Untitled" : title;
+        this.content = content;
+        this.imageUrl = imageUrl;
+        this.visibility = visibility;
+    }
+
+
 }
+
 

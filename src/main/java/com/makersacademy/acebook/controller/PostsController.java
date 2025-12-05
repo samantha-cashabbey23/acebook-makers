@@ -11,8 +11,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.view.RedirectView;
 
-import java.time.ZonedDateTime;
-import java.util.List;
 
 @Controller
 public class PostsController {
@@ -25,7 +23,7 @@ public class PostsController {
 
     @GetMapping("/posts")
     public String index(Model model) {
-        List<Post> posts = (List<Post>) repository.findAll();
+        Iterable<Post> posts = repository.findAll();
         model.addAttribute("posts", posts);
         model.addAttribute("post", new Post());
         return "posts/index";
@@ -47,8 +45,6 @@ public class PostsController {
 
         // Attach user to post
         post.setAuthor(user);
-        post.setCreatedAt(ZonedDateTime.now());
-        post.setUpdatedAt(ZonedDateTime.now());
 
         Post savedPost = repository.save(post);
         return new RedirectView("/posts/" + savedPost.getId());

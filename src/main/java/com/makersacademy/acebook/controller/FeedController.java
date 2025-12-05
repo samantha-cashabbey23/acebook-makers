@@ -11,6 +11,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import java.util.Collections;
 import java.util.List;
 
 @Controller
@@ -22,8 +23,7 @@ public class FeedController {
         this.postRepository = postRepository;
         this.userRepository = userRepository;
     }
-
-    // @Autowired
+//    @Autowired
 //    PostRepository repository;
 //    UserRepository userRepository;
 
@@ -32,11 +32,10 @@ public class FeedController {
         String email = authentication.getName();
         //User currentUser = userRepository.findUserByEmail(email);
         List<Integer> visible = List.of(1,2);
-        List<Post> posts = postRepository.findByVisibilityInOrderByCreatedAtDesc(visible);
+        Iterable<Post> posts = postRepository.findByVisibilityInOrderByCreatedAtDesc(visible);
         model.addAttribute("posts", posts);
         model.addAttribute("post", new Post());
         return "posts/index";
     }
-
 
 }
