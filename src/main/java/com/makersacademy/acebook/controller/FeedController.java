@@ -57,7 +57,7 @@ public class FeedController {
 
         model.addAttribute("friends", friends);
 
-        List<Post> posts = postRepository.getPublicFeedPosts(user, friends);
+        List<Post> posts = postRepository.getPublicFeedPosts(friends);
         model.addAttribute("posts", posts);
         model.addAttribute("post", new Post());
         return "posts/index";

@@ -4,6 +4,7 @@ import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
@@ -14,12 +15,11 @@ public interface PostRepository extends CrudRepository<Post, Long> {
     @Query("""
     SELECT p FROM Post p
     WHERE
-        p.author <> :user
-        OR p.visibility = 2
+        p.visibility = 2
         OR (p.visibility = 1 AND p.author IN :friends)
     ORDER BY p.createdAt DESC
 """)
-    List<Post> getPublicFeedPosts(User user, List<User> friends);
+    List<Post> getPublicFeedPosts(@Param("friends") List<User> friends);
 
 
 
