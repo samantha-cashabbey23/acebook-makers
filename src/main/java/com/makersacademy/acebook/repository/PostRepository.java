@@ -10,10 +10,11 @@ import java.util.List;
 public interface PostRepository extends CrudRepository<Post, Long> {
     Iterable<Post> findByVisibilityInOrderByCreatedAtDesc(List<Integer> visibility);
 
+    // user can see friends' and public posts, not their own posts
     @Query("""
     SELECT p FROM Post p
     WHERE
-        p.author = :user
+        p.author <> :user
         OR p.visibility = 2
         OR (p.visibility = 1 AND p.author IN :friends)
     ORDER BY p.createdAt DESC
