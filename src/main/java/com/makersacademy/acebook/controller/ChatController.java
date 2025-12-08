@@ -5,16 +5,24 @@ import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import com.makersacademy.acebook.model.ChatMessage;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.beans.factory.annotation.Autowired;
 
+import com.makersacademy.acebook.model.ChatMessage;
+import com.makersacademy.acebook.repository.ChatMessageRepository;
 
 @Controller
 public class ChatController {
-    @GetMapping("/chats/1")
-    public String index(Model model) {
+    @Autowired
+    private ChatMessageRepository repository;
+
+    @GetMapping("/chats/messages/{chatId}")
+    public String index(Model model, @PathVariable Long chatId) {
+        Iterable<ChatMessage> messages = repository.getChatMessagesByChatId(chatId);
+        model.addAttribute("messages", messages);
         return "/chats/index";
     }
-    
+ 
     // On client, send messages to 
     // {Application Destination Prefix}/{path below}
     @MessageMapping("/send")
@@ -23,6 +31,7 @@ public class ChatController {
     // Note that path starts with simple broker path from web socket config
     @SendTo("/chats/broker/new-messages")
     public ChatMessage processMessage(ChatMessage msg) {
+        repository.save(msg);
         return msg;
     }
 }
