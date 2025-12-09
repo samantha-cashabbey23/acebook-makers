@@ -5,6 +5,7 @@ import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.FriendRepository;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
+import com.makersacademy.acebook.service.FriendshipService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -26,6 +27,8 @@ public class ProfileController {
 
     @Autowired
     private PostRepository postRepository;
+    @Autowired
+    private FriendshipService friendshipService;
 
     @GetMapping("/profile/{id}")
     public String getProfile(@PathVariable Long id, Model model){
@@ -37,18 +40,7 @@ public class ProfileController {
         User user = userOptional.get();
         model.addAttribute("user",user);
 
-        List<Friend> friendsAsA = friendRepository.findByUserAAndStatus(user, 1);
-        List<Friend> friendsAsB = friendRepository.findByUserBAndStatus(user, 1);
-
-        List<User> friends = new ArrayList<>();
-
-        for (Friend f : friendsAsA) {
-            friends.add(f.getUserB());
-        }
-        for (Friend f : friendsAsB) {
-            friends.add(f.getUserA());
-        }
-
+        List<User> friends = friendshipService.getFriendsForUser(user.getId());
         model.addAttribute("friends", friends);
 
         var posts = postRepository.findByAuthorOrderByCreatedAtDesc(user);

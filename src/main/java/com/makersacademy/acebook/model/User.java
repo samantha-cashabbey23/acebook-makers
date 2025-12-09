@@ -1,14 +1,17 @@
 package com.makersacademy.acebook.model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
-import java.time.LocalDateTime;
-
-import static java.lang.Boolean.TRUE;
 @Data
 @Entity
 @Table(name = "USERS")
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,9 +31,6 @@ public class User {
 
     @Column(name = "avatar_url", nullable = true)
     private String avatarUrl;
-
-    public User() {
-    }
 
     public User(String auth0Id, String name, String givenName, String familyName, String email) {
         this.auth0Id = auth0Id;
