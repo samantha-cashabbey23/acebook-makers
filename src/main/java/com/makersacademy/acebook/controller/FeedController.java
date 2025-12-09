@@ -30,8 +30,21 @@ public class FeedController {
 
 //Displays public and friends' posts to the signed-in user
     @GetMapping("/feed")
-    public String signedInFeed(Model model, @ModelAttribute Post post,
+    public String feed(Model model, @ModelAttribute Post post,
                                @AuthenticationPrincipal OAuth2User principal) {
+
+        List<Post> posts;
+
+        // not logged in
+        if (principal == null) {
+            posts = postRepository.getPublicFeedPosts(new ArrayList<>());
+            model.addAttribute("posts", posts);
+            model.addAttribute("post", new Post());
+            model.addAttribute("friends", new ArrayList<>());
+            return "posts/index";
+        }
+
+        // logged in
         String auth0Id = principal.getAttribute("sub");
         String name = principal.getAttribute("name");
         String email = principal.getAttribute("email");
@@ -57,7 +70,7 @@ public class FeedController {
 
         model.addAttribute("friends", friends);
 
-        List<Post> posts = postRepository.getPublicFeedPosts(friends);
+        posts = postRepository.getPublicFeedPosts(friends);
         model.addAttribute("posts", posts);
         model.addAttribute("post", new Post());
         return "posts/index";

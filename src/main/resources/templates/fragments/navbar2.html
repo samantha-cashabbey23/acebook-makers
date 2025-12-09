@@ -1,21 +1,55 @@
-<!-- fragment start -->
-<div th:fragment="navbar">
-    <nav class="topnav">
-        <div class="nav-left">
-            <div class="logo-placeholder">A</div>
-            <span class="app-name">cebook</span>
+<div xmlns:th="http://www.thymeleaf.org"
+     xmlns:sec="https://www.thymeleaf.org/extras/spring-security"
+     th:fragment="navbar"
+     class="bg-blue-600 text-white">
+
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-1 text-xl font-bold">
+            <span
+                    class="bg-white text-blue-600 w-8 h-8 flex items-center justify-center rounded-full font-bold">
+                A
+            </span>
+            <span>cebook</span>
         </div>
 
-        <div class="nav-center">
-            <input type="text" placeholder="Search by full name" class="search-input">
-            <button class="search-btn">Search</button>
+        <!-- SEARCH BAR (wrapped in a form) -->
+        <form action="/search" method="get"
+              class="flex items-center gap-2 transition-all"
+              th:classappend="${#authorization.expression('!isAuthenticated()')}
+                    ? ' blur-sm opacity-50 pointer-events-none'
+                    : ''">
+
+            <input type="text"
+                   name="searchTerm"
+                   placeholder="Search by full name"
+                   class="px-2 py-1 rounded text-black">
+
+            <button type="submit"
+                    class="bg-blue-800 px-3 py-1 rounded text-white">
+                Search
+            </button>
+        </form>
+
+        <!-- AUTH BUTTONS -->
+        <div class="flex items-center gap-4">
+
+            <!-- Show Log In / Sign Up when NOT logged in -->
+            <a sec:authorize="!isAuthenticated()"
+               href="/oauth2/authorization/okta"
+               class="bg-white text-blue-600 font-semibold px-3 py-1 rounded hover:bg-gray-200">
+                Log In / Sign Up
+            </a>
+
+            <!-- Show Sign Out when logged in -->
+            <a sec:authorize="isAuthenticated()"
+               href="/logout"
+               class="hover:underline">
+                Sign Out
+            </a>
+
         </div>
 
-
-        <div class="nav-right">
-            <div class="auth-buttons">
-            <a href="http://localhost:8080/logout" class="btn-auth btn-logout">Sign Out</a>
-        </div>
-        </div>
-    </nav>
+    </div>
 </div>
