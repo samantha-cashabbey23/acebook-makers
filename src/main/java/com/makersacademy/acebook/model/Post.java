@@ -51,8 +51,6 @@ public class Post {
         this.imageUrl = imageUrl;
         this.visibility = visibility;
     }
-
-
 }
 
 

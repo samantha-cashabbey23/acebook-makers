@@ -1,8 +1,11 @@
 package com.makersacademy.acebook.controller;
+
+import com.makersacademy.acebook.model.Comment;
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
+import com.makersacademy.acebook.repository.CommentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
@@ -20,6 +23,9 @@ public class PostsController {
 
     @Autowired
     UserRepository userRepository;
+
+    @Autowired
+    CommentRepository commentRepository;
 
     @GetMapping("/posts")
     public String index(Model model) {
@@ -51,11 +57,32 @@ public class PostsController {
     }
 
     @GetMapping("/posts/{id}")
-    public String show(@PathVariable Long id, Model model) {
+    public String show(@PathVariable Long id, Model model, @AuthenticationPrincipal OAuth2User principal) {
+        String auth0Id = principal.getAttribute("sub");
         Post post = repository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid post Id:" + id));
+        Iterable<Comment> comments = commentRepository.findAllByPostId(id);
+        User currentUser = userRepository.findUserByAuth0Id(auth0Id)
+                        .orElseThrow(() -> new IllegalArgumentException("User not found"));
         model.addAttribute("post", post);
+        model.addAttribute("comments", comments);
+        model.addAttribute("currentUser", currentUser);
         return "posts/show";
     }
-}
 
+    // Add comment via AJAX and return comment JSON
+    @PostMapping("/posts/{id}/newComment")
+    @ResponseBody
+    public Comment submitComment(@PathVariable Long id, @RequestBody Comment comment, @AuthenticationPrincipal OAuth2User principal){
+        String auth0Id = principal.getAttribute("sub");
+        User user = userRepository.findUserByAuth0Id(auth0Id)
+                        .orElseThrow(() -> new IllegalArgumentException("User not found"));
+        Post post = repository.findById(id)
+                        .orElseThrow(() -> new IllegalArgumentException("Post not found"));
+        comment.setPost(post);
+        comment.setUser(user);
+
+        return commentRepository.save(comment);
+    }
+
+}
