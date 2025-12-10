@@ -1,0 +1,56 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>A Chat</title>
+    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+</head>
+<body>
+    <h1>Chat</h1>
+    <ul id="msg-list">
+        <li th:each="msg: ${messages}" th:text="${msg.content}"></li>
+    </ul>
+    <form id="new-msg-form">
+        <label>Message: <textarea name="content"></textarea></label>
+        <button id="send-button">Send</button>
+    </form>
+    <!-- this must stay at the bottom of the page -->
+    <script th:inline="javascript">
+        const client = new StompJs.Client({
+            brokerURL: "ws://localhost:8080/chats/ws",
+        });
+        const sendBtn = document.getElementById("send-button");
+        const newMsgForm = document.getElementById("new-msg-form");
+        const msgList = document.getElementById("msg-list");
+
+        client.onConnect = (frame) => {
+            client.subscribe("/chats/broker/new-messages", (sockMsg) => {
+                const newMsg = document.createElement("p");
+                const msg = JSON.parse(sockMsg.body);
+                newMsg.innerText = msg.content;
+                msgList.appendChild(newMsg);
+            });
+        };
+
+        sendBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            const messageData = new FormData(newMsgForm);
+            client.publish({
+                destination: "/chats/publisher/send",
+                body: JSON.stringify({
+                    chatId: 1,
+                    senderId: 2,
+                    content: messageData.get("content"),
+                }),
+            });
+        });
+
+        function errHandler(err) {
+            console.log(err);
+        }
+        client.onWebSocketError = errHandler;
+        client.onStompError = errHandler;
+
+        client.activate();
+    </script>
+</body>
+</html>

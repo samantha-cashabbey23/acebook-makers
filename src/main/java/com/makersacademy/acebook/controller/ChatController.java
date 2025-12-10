@@ -16,11 +16,16 @@ public class ChatController {
     @Autowired
     private ChatMessageRepository repository;
 
+    @GetMapping("/chats")
+    public String index() {
+        return "/chats/index";
+    }
+
     @GetMapping("/chats/messages/{chatId}")
-    public String index(Model model, @PathVariable Long chatId) {
+    public String chatById(Model model, @PathVariable Long chatId) {
         Iterable<ChatMessage> messages = repository.getChatMessagesByChatId(chatId);
         model.addAttribute("messages", messages);
-        return "/chats/index";
+        return "/chats/by_id";
     }
  
     // On client, send messages to 
