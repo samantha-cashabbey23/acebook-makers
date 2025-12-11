@@ -6,7 +6,11 @@
 <body>
     <h1>Messages</h1>
     <div>
-
+        <a 
+            th:each="user: ${allUsers}" 
+            th:text="${user.name}"
+            th:href="|/chats/messages/dm/${user.id}|"
+            ></a>
     </div>
 </body>
 </html>

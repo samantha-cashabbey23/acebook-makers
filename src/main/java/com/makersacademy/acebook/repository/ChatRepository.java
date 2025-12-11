@@ -1,11 +1,14 @@
 package com.makersacademy.acebook.repository;
 
 import org.springframework.data.repository.CrudRepository;
-import com.makersacademy.acebook.model.ChatMessage;
+import org.springframework.data.jpa.repository.Query;
+import com.makersacademy.acebook.model.Chat;
 
-// Please note that as most chat related queries span multiple tables, the
-// scope of this repository is a bit different to the others
-public interface ChatRepository extends CrudRepository<ChatMessage, Long> {
-    // @Query("")
-    // public findMessages
+public interface ChatRepository extends CrudRepository<Chat, Long> {
+    @Query("""
+    SELECT c FROM Chat c WHERE
+    c.member1 = ?1 AND c.member2 = ?2 OR
+    c.member2 = ?1 AND c.member1 = ?2
+    """)
+    Chat findChatOfDM(Long userAId, Long userBId);
 }
