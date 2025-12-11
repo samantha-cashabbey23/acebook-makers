@@ -100,6 +100,12 @@ public class FriendshipService {
                 .orElse(false);
     }
 
+    public boolean isPending(User user1, User user2) {
+        return findFriendship(user1, user2)
+                .map(f -> f.getStatus() == 0)
+                .orElse(false);
+    }
+
     public List<User> getFriendsForUser(Long userId) {
         List<Friend> friendships = friendRepository.findAllFriendsByUserId(userId);
 

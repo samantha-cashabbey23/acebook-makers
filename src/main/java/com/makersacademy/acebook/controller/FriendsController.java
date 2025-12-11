@@ -28,8 +28,7 @@ public class FriendsController {
     }
 
     @PostMapping("/friends/send-request")
-    @ResponseBody
-    public Friend sendFriendRequest(
+    public Object sendFriendRequest(
        @AuthenticationPrincipal OAuth2User principal,
        @RequestParam Long recipientId) {
         String requesterAuth0Id = principal.getAttribute("sub");
@@ -38,7 +37,8 @@ public class FriendsController {
         User recipient = userRepository.findById(recipientId)
                 .orElseThrow(() -> new IllegalArgumentException("Recipient not found"));
 
-        return friendshipService.sendFriendRequest(requester, recipient);
+        friendshipService.sendFriendRequest(requester, recipient);
+        return "redirect:/profile/" + recipientId;
     }
 
 

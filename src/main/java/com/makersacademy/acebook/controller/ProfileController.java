@@ -44,11 +44,12 @@ public class ProfileController {
 
         Iterable<Post> posts = postRepository.findByAuthorOrderByCreatedAtDesc(user);
         model.addAttribute("posts", posts);
+        model.addAttribute("isCurrentUser", true);
         return "profiles/profile";
     }
 
     @GetMapping("/profile/{id}")
-    public String getProfile(@PathVariable Long id, Model model){
+    public String getProfile(@PathVariable Long id, Model model, @AuthenticationPrincipal OAuth2User principal){
         Optional<User> userOptional = userRepository.findById(id);
         if (userOptional.isEmpty()) {
             return "error/404";
@@ -63,6 +64,16 @@ public class ProfileController {
         var posts = postRepository.findByAuthorOrderByCreatedAtDesc(user);
         model.addAttribute("posts", posts);
 
+        boolean areFriends = friendshipService.areFriends(user, userOptional.get());
+        model.addAttribute("areFriends", areFriends);
+
+        User currentUser = userRepository.findUserByAuth0Id(principal.getAttribute("sub"))
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        boolean hasPendingRequest = friendshipService.isPending(user, currentUser);
+        model.addAttribute("hasPendingRequest", hasPendingRequest);
+
+        model.addAttribute("isCurrentUser", user.getId().equals(currentUser.getId()));
         return "profiles/profile";
     }
 }
