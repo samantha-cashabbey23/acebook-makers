@@ -1,1 +1,1 @@
-ALTER TABLE friends ADD id bigserial;
+ALTER TABLE friends ADD id bigserial primary key;

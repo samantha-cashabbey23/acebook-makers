@@ -22,7 +22,7 @@
 
 <ul class="ml-6 mt-4 space-y-2">
     <li th:each="user : ${users}">
-        <a th:href="@{/profile/{id}(id=${user.id})}"
+        <a
            class="text-blue-600 hover:underline text-lg"
            th:text="${user.givenName + ' ' + user.familyName}"></a>
     </li>
