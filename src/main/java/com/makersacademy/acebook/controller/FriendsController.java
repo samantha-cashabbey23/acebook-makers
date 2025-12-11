@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
@@ -43,15 +44,29 @@ public class FriendsController {
 
 
     @PostMapping("/friends/accept-request")
-    @ResponseBody
-    public Friend acceptFriendRequest(@RequestParam Long requesterId, @AuthenticationPrincipal OAuth2User principal) {
+    public Object acceptFriendRequest(@RequestParam Long requesterId, @AuthenticationPrincipal OAuth2User principal) {
         User requester = userRepository.findById(requesterId)
                 .orElseThrow(() -> new IllegalArgumentException("Requester not found"));
 
         String recipientAuth0Id = principal.getAttribute("sub");
         User recipient = userRepository.findUserByAuth0Id(recipientAuth0Id)
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
-        return friendshipService.acceptFriendRequest(requester, recipient);
+        friendshipService.acceptFriendRequest(requester, recipient);
+        return "redirect:/friends/requests";
+    }
+
+    @GetMapping("/friends/requests")
+    public String getPendingRequests(Model model, @AuthenticationPrincipal OAuth2User principal) {
+        String auth0Id = principal.getAttribute("sub");
+        User currentUser = userRepository.findUserByAuth0Id(auth0Id)
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+
+        Iterable<Friend> receivedRequests = friendRepository.findPendingReceivedRequests(currentUser.getId());
+        model.addAttribute("receivedRequests", receivedRequests);
+
+        Iterable<Friend> sentRequests = friendRepository.findPendingSentRequests(currentUser.getId());
+        model.addAttribute("sentRequests", sentRequests);
+        return "friends/requests";
     }
 
     @GetMapping("/friends/pending-received-requests")
@@ -75,24 +90,24 @@ public class FriendsController {
     }
 
     @PostMapping("/friends/reject-request")
-    @ResponseBody
-    public void rejectFriendRequest(@AuthenticationPrincipal OAuth2User principal, @RequestParam Long requesterId) {
+    public Object rejectFriendRequest(@AuthenticationPrincipal OAuth2User principal, @RequestParam Long requesterId) {
         String recipientAuth0Id = principal.getAttribute("sub");
         User recipient = userRepository.findUserByAuth0Id(recipientAuth0Id)
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
         User requester = userRepository.findById(requesterId)
                         .orElseThrow(() -> new IllegalArgumentException("Requester not found"));
         friendshipService.rejectFriendRequest(requester, recipient);
+        return "redirect:/friends/requests";
     }
 
     @PostMapping("/friends/remove-friend")
-    @ResponseBody
-    public void removeFriend(@AuthenticationPrincipal OAuth2User principal, @RequestParam Long userId) {
+    public Object removeFriend(@AuthenticationPrincipal OAuth2User principal, @RequestParam Long userId) {
         String currentUserAuth0Id = principal.getAttribute("sub");
         User currentUser = userRepository.findUserByAuth0Id(currentUserAuth0Id)
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
         User friendOfUser = userRepository.findById(userId)
                         .orElseThrow(() -> new IllegalArgumentException("User not found"));
         friendshipService.removeFriend(currentUser, friendOfUser);
+        return "redirect:/profile/" + userId;
     }
 }

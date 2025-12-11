@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Friend Requests</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+
+    <!-- Received Requests -->
+    <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <h2 class="text-2xl font-bold mb-4">Friend Requests</h2>
+
+        <div th:if="${#lists.isEmpty(receivedRequests)}" class="text-gray-500 text-center py-4">
+            No pending friend requests
+        </div>
+
+        <div th:each="request : ${receivedRequests}" class="flex items-center justify-between border-b py-4 last:border-b-0">
+            <div class="flex items-center space-x-4">
+                <img th:src="@{/avatars/{avatar}(avatar=${request.initiator.avatarUrl})}"
+                     alt="Avatar"
+                     class="w-12 h-12 rounded-full object-cover">
+                <div>
+                    <a th:href="@{/profile/{id}(id=${request.initiator.id})}"
+                       class="font-semibold text-blue-600 hover:underline"
+                       th:text="${request.initiator.givenName + ' ' + request.initiator.familyName}">
+                        Name
+                    </a>
+                    <p class="text-sm text-gray-500"
+                       th:text="${#temporals.format(request.createdAt, 'd MMM yyyy')}">
+                        Date
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex space-x-2">
+                <form th:action="@{/friends/accept-request}" method="post" class="inline">
+                    <input type="hidden" name="requesterId" th:value="${request.initiator.id}">
+                    <button type="submit"
+                            class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors">
+                        Accept
+                    </button>
+                </form>
+
+                <form th:action="@{/friends/reject-request}" method="post" class="inline">
+                    <input type="hidden" name="requesterId" th:value="${request.initiator.id}">
+                    <button type="submit"
+                            class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">
+                        Reject
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

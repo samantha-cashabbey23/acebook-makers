@@ -26,9 +26,6 @@ public class ProfileController {
     private UserRepository userRepository;
 
     @Autowired
-    private FriendRepository friendRepository;
-
-    @Autowired
     private PostRepository postRepository;
     @Autowired
     private FriendshipService friendshipService;
@@ -64,11 +61,11 @@ public class ProfileController {
         var posts = postRepository.findByAuthorOrderByCreatedAtDesc(user);
         model.addAttribute("posts", posts);
 
-        boolean areFriends = friendshipService.areFriends(user, userOptional.get());
-        model.addAttribute("areFriends", areFriends);
-
         User currentUser = userRepository.findUserByAuth0Id(principal.getAttribute("sub"))
                 .orElseThrow(() -> new RuntimeException("User not found"));
+
+        boolean areFriends = friendshipService.areFriends(user, currentUser);
+        model.addAttribute("areFriends", areFriends);
 
         boolean hasPendingRequest = friendshipService.isPending(user, currentUser);
         model.addAttribute("hasPendingRequest", hasPendingRequest);
