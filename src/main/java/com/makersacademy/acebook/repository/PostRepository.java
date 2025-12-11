@@ -17,7 +17,7 @@ public interface PostRepository extends CrudRepository<Post, Long> {
     WHERE
         p.visibility = 2
         OR (p.visibility = 1 AND p.author IN :friends)
-    ORDER BY p.createdAt DESC
+        ORDER BY p.createdAt DESC
 """)
     List<Post> getPublicFeedPosts(@Param("friends") List<User> friends);
 
