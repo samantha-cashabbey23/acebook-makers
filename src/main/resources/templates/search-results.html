@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Search</title>
+
+    <!-- Load Tailwind so navbar looks correct -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+
+<body class="bg-gray-100">
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<h1 class="text-3xl font-bold mt-6 ml-4">Search results</h1>
+
+<p class="ml-4 mt-2 text-gray-700">
+    You searched for: "<span class="font-semibold" th:text="${searchTerm}"></span>"
+</p>
+
+
+<ul class="ml-6 mt-4 space-y-2">
+    <li th:each="user : ${users}">
+        <a
+           class="text-blue-600 hover:underline text-lg"
+           th:text="${user.givenName + ' ' + user.familyName}"></a>
+    </li>
+</ul>
+
+
+</body>
+</html>

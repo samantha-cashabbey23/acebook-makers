@@ -26,13 +26,8 @@ public class PostsController {
     @Autowired
     CommentRepository commentRepository;
 
-    @GetMapping("/posts")
-    public String index(Model model) {
-        Iterable<Post> posts = repository.findAll();
-        model.addAttribute("posts", posts);
-        model.addAttribute("post", new Post());
-        return "posts/index";
-    }
+
+    // THIS NEEDS TO BE CHANGED AFTER PROFILE HAS BEEN MERGED
 
     @PostMapping("/posts")
     public RedirectView create(@ModelAttribute Post post,
@@ -55,7 +50,7 @@ public class PostsController {
         return new RedirectView("/posts/" + savedPost.getId());
     }
 
-    @GetMapping("/posts/{id}")
+    @GetMapping("/feed/{id}")
     public String show(@PathVariable Long id, Model model, @AuthenticationPrincipal OAuth2User principal) {
         String auth0Id = principal.getAttribute("sub");
         Post post = repository.findById(id)
@@ -70,7 +65,7 @@ public class PostsController {
     }
 
     // Add comment via AJAX and return comment JSON
-    @PostMapping("/posts/{id}/newComment")
+    @PostMapping("/feed/{id}/newComment")
     @ResponseBody
     public Comment submitComment(@PathVariable Long id, @RequestBody Comment comment, @AuthenticationPrincipal OAuth2User principal){
         String auth0Id = principal.getAttribute("sub");
