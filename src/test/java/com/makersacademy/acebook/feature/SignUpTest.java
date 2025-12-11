@@ -1,5 +1,4 @@
 package com.makersacademy.acebook.feature;
-
 import com.github.javafaker.Faker;
 import org.junit.Assert;
 import org.junit.jupiter.api.AfterEach;
