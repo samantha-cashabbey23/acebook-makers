@@ -26,35 +26,29 @@ public class PostsController {
     @Autowired
     CommentRepository commentRepository;
 
-//
-//    @GetMapping("/posts")
-//    public String index(Model model) {
-//        Iterable<Post> posts = repository.findAll();
-//        model.addAttribute("posts", posts);
-//        model.addAttribute("post", new Post());
-//        return "posts/index";
-//    }
 
-//    @PostMapping("/posts")
-//    public RedirectView create(@ModelAttribute Post post,
-//                               @AuthenticationPrincipal OAuth2User principal) {
-//        String auth0Id = principal.getAttribute("sub");
-//        String name = principal.getAttribute("name");
-//        String email = principal.getAttribute("email");
-//        String givenName = principal.getAttribute("given_name");
-//        String familyName = principal.getAttribute("family_name");
-//
-//        // Find or create the user
-//        User user = userRepository.findUserByAuth0Id(auth0Id)
-//                .orElseGet(() -> userRepository.save(
-//                        new User(auth0Id, name, givenName, familyName, email)));
-//
-//        // Attach user to post
-//        post.setAuthor(user);
-//
-//        Post savedPost = repository.save(post);
-//        return new RedirectView("/posts/" + savedPost.getId());
-//    }
+    // THIS NEEDS TO BE CHANGED AFTER PROFILE HAS BEEN MERGED
+
+    @PostMapping("/posts")
+    public RedirectView create(@ModelAttribute Post post,
+                               @AuthenticationPrincipal OAuth2User principal) {
+        String auth0Id = principal.getAttribute("sub");
+        String name = principal.getAttribute("name");
+        String email = principal.getAttribute("email");
+        String givenName = principal.getAttribute("given_name");
+        String familyName = principal.getAttribute("family_name");
+
+        // Find or create the user
+        User user = userRepository.findUserByAuth0Id(auth0Id)
+                .orElseGet(() -> userRepository.save(
+                        new User(auth0Id, name, givenName, familyName, email)));
+
+        // Attach user to post
+        post.setAuthor(user);
+
+        Post savedPost = repository.save(post);
+        return new RedirectView("/posts/" + savedPost.getId());
+    }
 
     @GetMapping("/feed/{id}")
     public String show(@PathVariable Long id, Model model, @AuthenticationPrincipal OAuth2User principal) {
