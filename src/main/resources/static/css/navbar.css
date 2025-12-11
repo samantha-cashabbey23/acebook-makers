@@ -1,0 +1,89 @@
+/* --------------------------- */
+/*  NAVBAR CONTAINER          */
+/* --------------------------- */
+.topnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: #1877f2; /* Facebook blue */
+    padding: 10px 20px;
+
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* --------------------------- */
+/*  LEFT SECTION (Logo + Name)*/
+/* --------------------------- */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-placeholder {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: white;
+    color: #1877f2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.app-name {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* --------------------------- */
+/*  SEARCH BAR (Center)        */
+/* --------------------------- */
+.nav-center {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    flex-grow: 1;
+    max-width: 500px;
+    margin: 0 20px;
+}
+
+.search-input {
+    f
+
+
+   /* buttons */
+
+   .auth-buttons {
+       display: flex;
+       align-items: center;
+   }
+
+   /* Base button styling */
+   .btn-auth {
+       padding: 8px 16px;
+       border-radius: 6px;
+       font-size: 14px;
+       font-weight: 600;
+       text-decoration: none;
+       border: none;
+       cursor: pointer;
+       transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+   }
+
+   /* Specific style for your login button */
+   .btn-login {
+       background-color: #005eff;     /* Facebook-style blue */
+       color: white;
+   }
+
+   .btn-login:hover {
+       background-color: #
+

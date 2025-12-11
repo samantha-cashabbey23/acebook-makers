@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.view.RedirectView;
 
 import java.util.Objects;
-
+//RestController
 @Controller
 public class UsersController {
     @Autowired
@@ -23,12 +23,16 @@ public class UsersController {
                 .getAuthentication()
                 .getPrincipal();
 
-        String auth0Id = principal.getSubject();
+        // Auth0 user identifier
+        String auth0Id = principal.getSubject(); // use ONE version
+
+        // Extract user details
         String name = principal.getAttributes().get("name").toString();
         String email = principal.getEmail();
         String familyName = principal.getFamilyName();
         String givenName = principal.getGivenName();
 
+        // Look up user or create it
         if (givenName == null || familyName == null) {
             return new RedirectView("/complete-sign-up");
         }
@@ -36,7 +40,7 @@ public class UsersController {
                 .findUserByAuth0Id(auth0Id)
                 .orElseGet(() -> userRepository.save(new User(auth0Id, name, givenName, familyName, email)));
 
-        return new RedirectView("/posts");
+        return new RedirectView("/feed");
     }
 
    @GetMapping("/complete-sign-up")
