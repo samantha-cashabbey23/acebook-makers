@@ -1,17 +1,27 @@
 <!DOCTYPE HTML>
 <html lang="en">
 <head>
-    <title>A Chat</title>
+    <title>Chat</title>
     <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
-    <h1>Chat</h1>
-    <ul id="msg-list">
-        <li th:each="msg: ${messages}" th:text="${msg.content}"></li>
-    </ul>
-    <form id="new-msg-form">
-        <label>Message: <textarea name="content"></textarea></label>
-        <button id="send-button">Send</button>
+    <div th:replace="fragments/navbar :: navbar"></div>
+    <h1 class="text-3xl font-bold mt-6 ml-4">AceChat</h1>
+    <div id="msg-list" class="flex flex-col w-1.0">
+        <div th:each="msg: ${messages}" class="flex flex-row">
+            <p th:text="${msg.content}"></p>
+            <p th:text="${msg.sentAt}" class="text-xs"></p>
+        </div>
+    </div>
+    <form id="new-msg-form" class="flex flex-row justify-center w-screen fixed
+        bottom-0">
+        <textarea name="content" class="h-10 w-full m-5 rounded-lg shadow-lg
+            border-10 bg-slate-200 p-6"></textarea>
+        <button id="send-button"
+                class="text-xl rounded-lg bg-slate-200 p-1 m-5">
+            Send
+        </button>
     </form>
     <!-- this must stay at the bottom of the page -->
     <script th:inline="javascript">
