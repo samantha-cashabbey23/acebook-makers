@@ -1,4 +1,5 @@
 package com.makersacademy.acebook.model;
+
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -7,9 +8,8 @@ import java.time.LocalDateTime;
 import static java.lang.Boolean.TRUE;
 @Data
 @Entity
-@Table(name = "users")
+@Table(name = "USERS")
 public class User {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -26,6 +26,9 @@ public class User {
     @Column(name = "family_name")
     private String familyName;
 
+    @Column(name = "avatar_url", nullable = true)
+    private String avatarUrl;
+
     public User() {
     }
 
@@ -35,10 +38,6 @@ public class User {
         this.givenName= givenName;
         this.familyName = familyName;
         this.email = email;
+        this.avatarUrl = "default.jpg";
     }
 }
-
-
-
-
-

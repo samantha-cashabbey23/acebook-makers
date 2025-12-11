@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${user.givenName} + ' ' + ${user.familyName}">Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 grid md:grid-cols-3 gap-6">
+
+    <!-- Profile Card -->
+    <div class="md:col-span-1 bg-white rounded-lg shadow p-6 text-center">
+        <img th:src="@{/avatars/{avatar}(avatar=${user.avatarUrl})}" alt="Avatar"
+             class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-2 border-blue-500">
+        <h1 class="text-2xl font-bold" th:text="${user.givenName} + ' ' + ${user.familyName}">Full Name</h1>
+
+        <div class="mt-6">
+            <h2 class="font-semibold mb-2 text-gray-700">Friends</h2>
+            <div class="grid grid-cols-3 gap-2">
+                <div th:each="f : ${friends}">
+                    <img th:src="@{/avatars/{avatar}(avatar=${f.avatarUrl})}" alt="Friend"
+                         class="w-full h-24 object-cover rounded-lg shadow-sm hover:scale-105 transition-transform">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Posts & Tabs -->
+    <div class="md:col-span-2 space-y-4">
+
+
+        <!-- Post Input -->
+        <div class="bg-white rounded-lg shadow p-4 flex items-center space-x-4">
+            <img th:src="@{/avatars/{avatar}(avatar=${user.avatarUrl})}" alt="Avatar"
+                 class="w-10 h-10 rounded-full object-cover">
+            <input type="text" th:placeholder="'What\'s on your mind, ' + ${user.givenName} + '?'"
+                   class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <!-- Posts -->
+        <div th:each="post : ${posts}" class="bg-white rounded-lg shadow p-4 space-y-3">
+            <!-- Post Header -->
+            <div class="flex items-center space-x-4">
+                <img th:src="@{/avatars/{avatar}(avatar=${post.author.avatarUrl})}" alt="Avatar"
+                     class="w-10 h-10 rounded-full object-cover">
+                <div>
+                    <h3 class="font-semibold" th:text="${post.author.givenName + ' ' + post.author.familyName}">Author</h3>
+                    <p class="text-gray-400 text-sm" th:text="${#temporals.format(post.createdAt, 'd MMM yyyy')}">2d</p>
+                </div>
+            </div>
+
+            <!-- Post Content -->
+            <p class="text-gray-700" th:text="${post.content}">Post content...</p>
+            <img th:if="${post.imageUrl}" th:src="@{/images/{img}(img=${post.imageUrl})}" alt="Post image"
+                 class="w-full rounded-lg mt-2 object-cover">
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

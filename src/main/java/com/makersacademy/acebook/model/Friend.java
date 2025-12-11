@@ -14,7 +14,7 @@ public class Friend {
 
     @ManyToOne
     @JoinColumn(name = "user_a", referencedColumnName = "id")
-    private User userA ;
+    private User userA;
 
     @ManyToOne
     @JoinColumn(name = "user_b", referencedColumnName = "id")
