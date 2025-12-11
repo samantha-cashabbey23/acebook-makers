@@ -20,12 +20,6 @@ public class HomeController {
     PostRepository repository;
 
 
-//    @GetMapping("/")
-//    public String home() {
-//        return "home";   // Loads home.html
-//    }
-
-
     @GetMapping("/")
     public String index(Model model) {
         Iterable<Post> posts = repository.findByVisibilityInOrderByCreatedAtDesc(Collections.singletonList(2));

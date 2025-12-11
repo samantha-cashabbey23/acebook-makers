@@ -28,7 +28,7 @@ public class FeedController {
         this.friendRepository = friendsRepository;
     }
 
-//Displays public and friends' posts to the signed-in user
+        //Displays public and friends' posts to the signed-in user
     @GetMapping("/feed")
     public String feed(Model model, @ModelAttribute Post post,
                                @AuthenticationPrincipal OAuth2User principal) {

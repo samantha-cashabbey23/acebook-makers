@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${user.givenName} + ' ' + ${user.familyName}"></title>
+</head>
+<body>
+
+<h1 th:text="${user.givenName + ' ' + user.familyName}"></h1>
+
+<p>Email: <span th:text="${user.email}"></span></p>
+
+</body>
+</html>
