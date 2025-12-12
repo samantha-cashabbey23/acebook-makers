@@ -21,4 +21,8 @@ public interface PostRepository extends CrudRepository<Post, Long> {
         ORDER BY p.createdAt DESC
 """)
     List<Post> getPublicFeedPosts(@Param("friends") List<User> friends);
+
+    // Fetch all posts with their likes to avoid N+1 query problem
+    @Query("SELECT DISTINCT p FROM Post p LEFT JOIN FETCH p.postLikes ORDER BY p.createdAt DESC")
+    List<Post> findAllWithLikes();
 }

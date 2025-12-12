@@ -3,6 +3,8 @@ package com.makersacademy.acebook.model;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 import lombok.Data;
 
@@ -26,6 +28,9 @@ public class Post {
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User author;
+
+    @OneToMany(mappedBy = "post", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<PostLike> postLikes = new HashSet<>();
 
     @Column(name = "image_url")
     private String imageUrl;
@@ -54,5 +59,3 @@ public class Post {
         this.visibility = visibility;
     }
 }
-
-
