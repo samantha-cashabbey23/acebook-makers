@@ -3,12 +3,12 @@ package com.makersacademy.acebook.repository;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.jpa.repository.Query;
 import com.makersacademy.acebook.model.Chat;
+import java.util.Optional;
 
 public interface ChatRepository extends CrudRepository<Chat, Long> {
     @Query("""
     SELECT c FROM Chat c WHERE
-    c.member1 = ?1 AND c.member2 = ?2 OR
-    c.member2 = ?1 AND c.member1 = ?2
+    c.member1 = :userAId AND c.member2 = :userBId
     """)
-    Chat findChatOfDM(Long userAId, Long userBId);
+    Optional<Chat> findChatOfDM(Long userAId, Long userBId);
 }

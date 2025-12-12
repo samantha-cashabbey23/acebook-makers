@@ -9,10 +9,12 @@ import jakarta.persistence.Column;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
-@Entity()
+@Entity
 @Table(name="chats")
 @Data
+@NoArgsConstructor
 public class Chat {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)

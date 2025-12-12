@@ -11,7 +11,7 @@
         <a 
             class="rounded-lg bg-neutral-200 shadow-lg p-6 m-10
             transition-transform hover:-translate-y-2"
-            th:each="user: ${allUsers}"
+            th:each="user: ${friends}"
             th:href="|/chats/messages/dm/${user.id}|"
             >
             <p class="text-xl" th:text="${user.name}"></p>
