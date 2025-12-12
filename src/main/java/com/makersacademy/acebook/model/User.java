@@ -1,5 +1,5 @@
 package com.makersacademy.acebook.model;
-
+import jakarta.persistence.Entity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

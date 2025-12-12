@@ -43,12 +43,12 @@ public class UsersController {
         return new RedirectView("/feed");
     }
 
-   @GetMapping("/complete-sign-up")
-   public String showCompleteSignUp() {
+    @GetMapping("/complete-sign-up")
+    public String showCompleteSignUp() {
         return "auth/complete-sign-up";
-   }
+    }
 
-   @PostMapping("/complete-sign-up")
+    @PostMapping("/complete-sign-up")
     public RedirectView completeSignUp(@RequestParam String givenName, @RequestParam String familyName) {
         DefaultOidcUser principal = (DefaultOidcUser) SecurityContextHolder
                 .getContext()
