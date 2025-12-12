@@ -6,6 +6,7 @@ import com.makersacademy.acebook.model.Friend;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.repository.FriendRepository;
+import com.makersacademy.acebook.service.FriendshipService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Controller;
@@ -21,11 +22,13 @@ public class FeedController {
     private final PostRepository postRepository;
     private final UserRepository userRepository;
     private final FriendRepository friendRepository;
+    private final FriendshipService friendshipService;
 
-    public FeedController(PostRepository postRepository, UserRepository userRepository, FriendRepository friendsRepository) {
+    public FeedController(PostRepository postRepository, UserRepository userRepository, FriendRepository friendsRepository, FriendshipService friendshipService) {
         this.postRepository = postRepository;
         this.userRepository = userRepository;
         this.friendRepository = friendsRepository;
+        this.friendshipService = friendshipService;
     }
 
         //Displays public and friends' posts to the signed-in user
@@ -56,18 +59,7 @@ public class FeedController {
                 .orElseGet(() -> userRepository.save(
                         new User(auth0Id, name, givenName, familyName, email)));
 
-        List<Friend> friendsAsA = friendRepository.findByUserAAndStatus(user, 1);
-        List<Friend> friendsAsB = friendRepository.findByUserBAndStatus(user, 1);
-
-        List<User> friends = new ArrayList<>();
-
-        for (Friend f : friendsAsA) {
-            friends.add(f.getUserB());
-        }
-        for (Friend f : friendsAsB) {
-            friends.add(f.getUserA());
-        }
-
+        List<User> friends = friendshipService.getFriendsForUser(user.getId());
         model.addAttribute("friends", friends);
 
         posts = postRepository.getPublicFeedPosts(friends);
