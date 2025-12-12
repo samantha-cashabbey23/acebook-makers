@@ -42,6 +42,13 @@
                 Log In / Sign Up
             </a>
 
+            <!-- Show Profile when logged in -->
+            <a sec:authorize="isAuthenticated()"
+               href="/profile"
+               class="hover:underline">
+                Profile
+            </a>
+
             <!-- Show Sign Out when logged in -->
             <a sec:authorize="isAuthenticated()"
                href="/logout"
