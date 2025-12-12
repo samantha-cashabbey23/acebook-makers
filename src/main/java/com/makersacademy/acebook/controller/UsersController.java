@@ -63,6 +63,6 @@ public class UsersController {
                 .findUserByAuth0Id(auth0Id)
                 .orElseGet(() -> userRepository.save(new User(auth0Id, name, givenName, familyName, email)));
 
-        return new RedirectView("/posts");
+        return new RedirectView("/feed");
    }
 }

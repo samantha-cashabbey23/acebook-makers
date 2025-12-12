@@ -48,7 +48,7 @@ public class PostsController {
         post.setAuthor(user);
 
         Post savedPost = repository.save(post);
-        return new RedirectView("/posts/" + savedPost.getId());
+        return new RedirectView("/feed/" + savedPost.getId());
     }
 
     @GetMapping("/feed/{id}")
