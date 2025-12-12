@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Your messages</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div th:replace="fragments/navbar :: navbar"></div>
+    <h1 class="text-3xl font-bold mt-6 ml-4 mx-auto">Messages</h1>
+    <div class="block flex items-center flex-col">
+        <a 
+            class="rounded-lg bg-neutral-200 shadow-lg p-6 m-10
+            transition-transform hover:-translate-y-2"
+            th:each="user: ${friends}"
+            th:href="|/chats/messages/dm/${user.id}|"
+            >
+            <p class="text-xl" th:text="${user.name}"></p>
+        </a>
+    </div>
+</body>
+</html>

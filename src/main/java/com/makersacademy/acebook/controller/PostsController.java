@@ -1,4 +1,5 @@
 package com.makersacademy.acebook.controller;
+
 import com.makersacademy.acebook.model.Comment;
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
@@ -133,6 +134,8 @@ public class PostsController {
 
         return commentRepository.save(comment);
     }
+
+}
 
     @PostMapping("/feed/{id}/like")
     @ResponseBody

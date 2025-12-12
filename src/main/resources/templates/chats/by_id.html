@@ -1,0 +1,66 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Chat</title>
+    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div th:replace="fragments/navbar :: navbar"></div>
+    <h1 class="text-3xl font-bold mt-6 ml-4">AceChat</h1>
+    <div id="msg-list" class="flex flex-col w-1.0">
+        <div th:each="msg: ${messages}" class="flex flex-row">
+            <p th:text="${msg.content}"></p>
+            <p th:text="${msg.sentAt}" class="text-xs"></p>
+        </div>
+    </div>
+    <form id="new-msg-form" class="flex flex-row justify-center w-screen fixed
+        bottom-0">
+        <textarea name="content" class="h-10 w-full m-5 rounded-lg shadow-lg
+            border-10 bg-slate-200 p-6"></textarea>
+        <button id="send-button"
+                class="text-xl rounded-lg bg-slate-200 p-1 m-5">
+            Send
+        </button>
+    </form>
+    <!-- this must stay at the bottom of the page -->
+    <script th:inline="javascript">
+        const client = new StompJs.Client({
+            brokerURL: "ws://localhost:8080/chats/ws",
+        });
+        const sendBtn = document.getElementById("send-button");
+        const newMsgForm = document.getElementById("new-msg-form");
+        const msgList = document.getElementById("msg-list");
+
+        client.onConnect = (frame) => {
+            client.subscribe("/chats/broker/new-messages", (sockMsg) => {
+                const newMsg = document.createElement("p");
+                const msg = JSON.parse(sockMsg.body);
+                newMsg.innerText = msg.content;
+                msgList.appendChild(newMsg);
+            });
+        };
+
+        sendBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            const messageData = new FormData(newMsgForm);
+            client.publish({
+                destination: "/chats/publisher/send",
+                body: JSON.stringify({
+                    chatId: 1,
+                    senderId: 2,
+                    content: messageData.get("content"),
+                }),
+            });
+        });
+
+        function errHandler(err) {
+            console.log(err);
+        }
+        client.onWebSocketError = errHandler;
+        client.onStompError = errHandler;
+
+        client.activate();
+    </script>
+</body>
+</html>
