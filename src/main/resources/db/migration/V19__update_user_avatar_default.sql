@@ -1,0 +1,2 @@
+ALTER TABLE USERS
+ALTER COLUMN avatar_url SET DEFAULT 'default.jpg';

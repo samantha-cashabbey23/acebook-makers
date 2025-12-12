@@ -14,6 +14,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,7 +32,8 @@ public class ProfileController {
     private FriendshipService friendshipService;
 
     @GetMapping("/profile")
-    public String getOwnProfile(Model model, @AuthenticationPrincipal OAuth2User principal) {
+    public String getOwnProfile(Model model, @AuthenticationPrincipal OAuth2User principal,
+    @RequestParam(defaultValue = "posts") String view) {
         String auth0Id = principal.getAttribute("sub");
         User user = userRepository.findUserByAuth0Id(auth0Id)
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
@@ -42,11 +44,15 @@ public class ProfileController {
         Iterable<Post> posts = postRepository.findByAuthorOrderByCreatedAtDesc(user);
         model.addAttribute("posts", posts);
         model.addAttribute("isCurrentUser", true);
+
+        model.addAttribute("view", view);
+
         return "profiles/profile";
     }
 
     @GetMapping("/profile/{id}")
-    public String getProfile(@PathVariable Long id, Model model, @AuthenticationPrincipal OAuth2User principal){
+    public String getProfile(@PathVariable Long id, Model model, @AuthenticationPrincipal OAuth2User principal,
+                             @RequestParam(defaultValue = "posts") String view){
         Optional<User> userOptional = userRepository.findById(id);
         if (userOptional.isEmpty()) {
             return "error/404";
@@ -71,6 +77,11 @@ public class ProfileController {
         model.addAttribute("hasPendingRequest", hasPendingRequest);
 
         model.addAttribute("isCurrentUser", user.getId().equals(currentUser.getId()));
+
+        model.addAttribute("view", view);
+
+        model.addAttribute("post", new Post());
+
         return "profiles/profile";
     }
 }
