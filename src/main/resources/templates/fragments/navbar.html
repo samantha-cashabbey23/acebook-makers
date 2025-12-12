@@ -6,13 +6,13 @@
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
 
         <!-- Logo -->
-        <div class="flex items-center gap-1 text-xl font-bold">
+        <a href="/" class="flex items-center gap-1 text-xl font-bold">
             <span
                     class="bg-white text-blue-600 w-8 h-8 flex items-center justify-center rounded-full font-bold">
                 A
             </span>
             <span>cebook</span>
-        </div>
+        </a>
 
         <!-- SEARCH BAR (wrapped in a form) -->
         <form action="/search" method="get"
@@ -50,11 +50,20 @@
             </a>
 
             <!-- Show Sign Out when logged in -->
+
+            <a sec:authorize="isAuthenticated()"
+               href="/friends/requests"
+               class="hover:underline">
+                Friend requests
+            </a>
+
             <a sec:authorize="isAuthenticated()"
                href="/logout"
                class="hover:underline">
                 Sign Out
             </a>
+
+
 
         </div>
 
