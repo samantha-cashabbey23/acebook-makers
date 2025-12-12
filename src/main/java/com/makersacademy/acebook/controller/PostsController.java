@@ -19,6 +19,7 @@ import com.makersacademy.acebook.model.PostLike;
 import java.util.HashMap;
 import java.util.Map;
 
+
 @Controller
 public class PostsController {
 
@@ -131,6 +132,12 @@ public class PostsController {
                         .orElseThrow(() -> new IllegalArgumentException("Post not found"));
         comment.setPost(post);
         comment.setUser(user);
+
+        Map<String, Object> userMap = new HashMap<>();
+        userMap.put("id", user.getId());
+        userMap.put("name", user.getName());
+        userMap.put("avatarUrl", user.getAvatarUrl());
+
 
         return commentRepository.save(comment);
     }

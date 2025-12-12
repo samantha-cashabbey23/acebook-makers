@@ -14,7 +14,20 @@
     <!-- Profile Sidebar -->
     <div class="md:col-span-1 h-[600px] bg-white rounded-lg shadow p-6 text-center flex flex-col">
         <img th:src="@{/avatars/{avatar}(avatar=${user.avatarUrl})}" alt="Avatar"
-             class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-2 border-blue-500">
+             class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-2 border-blue-500 cursor-pointer"
+             th:onclick="${isCurrentUser} ? 'document.getElementById(\'avatarSelection\').classList.toggle(\'hidden\')' : ''">
+
+        <!-- Avatar selection dropdown (only if current user) -->
+        <div id="avatarSelection"
+             class="hidden absolute top-36 left-1/2 transform -translate-x-1/2 bg-white shadow-lg rounded-lg p-4 grid grid-cols-4 gap-4 z-10"
+             th:if="${isCurrentUser}">
+            <form th:each="avatar : ${availableAvatars}" th:action="@{/profile/change-avatar}" method="post">
+                <input type="hidden" name="avatarUrl" th:value="${avatar}">
+                <button type="submit" class="w-16 h-16 p-1 border-2 border-gray-200 rounded-full hover:border-blue-500 transition">
+                    <img th:src="@{/avatars/{avatar}(avatar=${avatar})}" class="w-full h-full rounded-full object-cover">
+                </button>
+            </form>
+        </div>
         <h1 class="text-2xl font-bold mb-4" th:text="${user.givenName} + ' ' + ${user.familyName}">Full Name</h1>
 
         <div th:if="${areFriends != null and !isCurrentUser}" class="mt-2 mb-4">
@@ -77,10 +90,10 @@
     <div class="md:col-span-2 space-y-4">
 
         <!-- Post Input (only for posts view) -->
-        <div th:if="${view == 'posts'}" class="bg-white rounded-lg shadow p-6 w-full">
+        <div th:if="${view == 'posts' and isCurrentUser}" class="bg-white rounded-lg shadow p-6 w-full">
             <h2 class="text-xl font-bold mb-4">Create a Post</h2>
 
-            <form th:action="@{/posts}" method="post" class="space-y-4 w-full">
+            <form th:action="@{/feed}" method="post" class="space-y-4 w-full">
                 <div>
                     <label class="block mb-2 font-semibold">Title</label>
                     <input type="text" name="title"
@@ -104,6 +117,7 @@
 
         <!-- Posts -->
         <div th:if="${view == 'posts'}" th:each="post : ${posts}" class="bg-white rounded-lg shadow p-4 space-y-3">
+            <a th:href="@{'/feed/' + ${post.id}}" >
             <div class="flex items-center space-x-4">
                 <img th:src="@{/avatars/{avatar}(avatar=${post.author.avatarUrl})}" alt="Avatar"
                      class="w-10 h-10 rounded-full object-cover">
@@ -115,6 +129,7 @@
             <p class="text-gray-700" th:text="${post.content}">Post content...</p>
             <img th:if="${post.imageUrl}" th:src="@{/images/{img}(img=${post.imageUrl})}" alt="Post image"
                  class="w-full rounded-lg mt-2 object-cover">
+            </a>
         </div>
 
         <!-- Full Friends List (2 per row) -->

@@ -9,19 +9,7 @@
 <body class="bg-gray-50">
 
 <!-- Navbar -->
-<nav class="bg-white shadow mb-8">
-    <div class="container mx-auto px-4 py-2 flex items-center justify-between">
-        <a href="/posts" class="text-xl font-bold text-blue-600 hover:text-blue-800">
-            Acebook
-        </a>
-        <div class="flex items-center space-x-4">
-            <a href="/feed" class="text-gray-700 hover:text-blue-600">Home</a>
-            <a href="/feed/new" class="text-gray-700 hover:text-blue-600">New Post</a>
-            <a href="/profile" class="text-gray-700 hover:text-blue-600">Profile</a>
-            <a href="/logout" class="text-gray-700 hover:text-blue-600">Logout</a>
-        </div>
-    </div>
-</nav>
+<div th:replace="fragments/navbar :: navbar"></div>
 
 <div class="container mx-auto px-4 py-6">
     <div class="max-w-2xl mx-auto bg-white shadow rounded-lg p-6">
@@ -58,9 +46,13 @@
             <h3 class="text-lg font-semibold mb-4">Comments</h3>
 
             <!-- Comment Input Form -->
-            <form id="commentForm" th:action="@{/posts/{id}/newComment(id=${post.id})}" method="post" class="mb-4">
+            <form id="commentForm" th:action="@{/feed/{id}/newComment(id=${post.id})}" method="post" class="mb-4">
                 <div class="flex">
-                    <img class="h-8 w-8 rounded-full" src="https://via.placeholder.com/32" alt="User"/>
+                    <a th:href="@{'/profile/' + ${currentUser.id}}">
+                        <img class="h-8 w-8 rounded-full object-cover"
+                             th:src="@{/avatars/{avatar}(avatar=${currentUser.avatarUrl})}"
+                             alt="Your Avatar"/>
+                    </a>
                     <input type="text" name="content" class="ml-2 flex-1 rounded-full border border-gray-300 px-4 py-2"
                            placeholder="Write a comment..." autocomplete="off" />
                     <button type="submit" class="ml-2 px-4 py-2 rounded bg-blue-500 text-white hover:bg-blue-600">
@@ -74,7 +66,11 @@
                 <div th:each="comment : ${comments}"
                      class="flex"
                      th:attr="id=${'comment-'+comment.id}">
-                    <img class="h-8 w-8 rounded-full" src="https://via.placeholder.com/32" alt="User"/>
+                    <a th:href="@{'/profile/' + ${comment.user.id}}">
+                        <img class="h-8 w-8 rounded-full"
+                             th:src="@{/avatars/{avatar}(avatar=${comment.user.avatarUrl})}"
+                             alt="User Avatar"/>
+                    </a>
                     <div class="ml-2 flex-1">
                         <div class="bg-gray-100 rounded-2xl px-4 py-2">
                             <div class="flex items-center justify-between">
@@ -158,6 +154,32 @@
             div.className = 'flex';
             div.id = `comment-${comment.id}`;
             div.innerHTML = `
+    <a href="/profile/${comment.user.id}">
+        <img class="h-8 w-8 rounded-full object-cover"
+             src="/avatars/${comment.user.avatarUrl}" alt="User Avatar"/>
+    </a>
+    <div class="ml-2 flex-1">
+        <div class="bg-gray-100 rounded-2xl px-4 py-2">
+            <div class="flex items-center justify-between">
+                <p class="font-semibold text-sm">${comment.user ? (comment.user.name || "You") : "You"}</p>
+                <form class="deleteForm inline" action="/comments/${comment.id}/delete" method="post" onsubmit="return false;">
+                    <button type="submit" class="text-red-600 hover:text-red-800 text-xs">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </form>
+            </div>
+            <p class="text-gray-800">${comment.content}</p>
+        </div>
+        <div class="flex items-center mt-1 ml-4 text-xs text-gray-600 space-x-3">
+            <form class="likeForm inline" action="/comments/${comment.id}/like" method="post" onsubmit="return false;">
+                <button type="submit" class="hover:underline font-semibold" style="background: none; border: none;">
+                    <i class="fas fa-thumbs-up text-blue-600"></i>
+                </button>
+                <span class="likeCount">0</span>
+            </form>
+        </div>
+    </div>
+`;
                 <img class="h-8 w-8 rounded-full" src="https://via.placeholder.com/32" alt="User"/>
                 <div class="ml-2 flex-1">
                     <div class="bg-gray-100 rounded-2xl px-4 py-2">

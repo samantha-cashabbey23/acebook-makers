@@ -14,6 +14,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.ArrayList;
@@ -44,6 +45,13 @@ public class ProfileController {
         Iterable<Post> posts = postRepository.findByAuthorOrderByCreatedAtDesc(user);
         model.addAttribute("posts", posts);
         model.addAttribute("isCurrentUser", true);
+
+        model.addAttribute("availableAvatars", List.of(
+                "default.jpg",
+                "1.jpg",
+                "2.jpg",
+                "3.jpg"
+        ));
 
         model.addAttribute("view", view);
 
@@ -78,10 +86,26 @@ public class ProfileController {
 
         model.addAttribute("isCurrentUser", user.getId().equals(currentUser.getId()));
 
+        model.addAttribute("availableAvatars", List.of(
+                "default.jpg",
+                "1.jpg",
+                "2.jpg",
+                "3.jpg"
+        ));
+
         model.addAttribute("view", view);
 
         model.addAttribute("post", new Post());
 
         return "profiles/profile";
+    }
+
+    @PostMapping("/profile/change-avatar")
+    public String changeAvatar(@AuthenticationPrincipal OAuth2User principal,
+                               @RequestParam String avatarUrl) {
+        User currentUser = userRepository.findUserByAuth0Id(principal.getAttribute("sub")).orElseThrow();
+        currentUser.setAvatarUrl(avatarUrl);
+        userRepository.save(currentUser);
+        return "redirect:/profile/" + currentUser.getId();
     }
 }

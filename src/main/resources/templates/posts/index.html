@@ -60,7 +60,7 @@
                 <!-- AUTHOR + DATE -->
                 <div class="flex items-center justify-between mb-4">
                     <div class="flex items-center gap-3">
-                        <img src="/default-avatar.jpg"
+                        <img th:src="@{/avatars/{avatar}(avatar=${post.author.avatarUrl})}" alt="Avatar"
                              class="w-10 h-10 rounded-full"/>
                         <div>
                             <p class="font-semibold"
